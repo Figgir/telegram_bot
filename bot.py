@@ -115,14 +115,8 @@ message_map = {}  # Храним связь сообщений
 def send_welcome(message):
     """Приветственное сообщение"""
     welcome_text = """
-👋 *Добро пожаловать!*
-
-📝 *Как это работает:*
-1. Напишите ваш вопрос
-2. Мы получим его в чат поддержки
-3. Специалист ответит вам здесь
-
-⚠️ *Важно:* Отвечайте только в этом чате.
+    🙏 Добро пожаловать в молитвенный бот! 
+    Напишите ниже вашу молитвенную нужду или свидетельство.
     """
     bot.send_message(message.chat.id, welcome_text, parse_mode='Markdown')
     print(f"👋 Новый пользователь: {message.from_user.id}")
@@ -146,8 +140,7 @@ def handle_user_message(message):
         # Подтверждаем пользователю
         bot.reply_to(
             message,
-            "✅ *Сообщение отправлено!*\n\n"
-            "Специалист ответит вам в этом чате.",
+            "✅ Сообщение отправлено!",
             parse_mode='Markdown'
         )
         
@@ -157,7 +150,7 @@ def handle_user_message(message):
         print(f"❌ Ошибка пересылки: {e}")
         bot.reply_to(
             message,
-            "❌ *Не удалось отправить сообщение.*\n"
+            "❌ Не удалось отправить сообщение.\n"
             "Попробуйте еще раз через минуту.",
             parse_mode='Markdown'
         )
@@ -172,13 +165,13 @@ def handle_admin_reply(message):
             user_id = message_map[reply_id]
             
             # Отправляем ответ пользователю
-            response_text = f"📩 *Ответ от поддержки:*\n\n{message.text}"
+            response_text = f"📩 Ответ: \n\n{message.text}"
             bot.send_message(user_id, response_text, parse_mode='Markdown')
             
             # Подтверждаем в чате
-            bot.reply_to(message, "✅ Ответ отправлен пользователю")
+            bot.reply_to(message, "✅ Ответ отправлен")
             
-            print(f"📤 Ответ отправлен пользователю {user_id}")
+            print(f"📤 Ответ отправлен {user_id}")
             
             # Можно удалить из памяти (опционально)
             # del message_map[reply_id]
